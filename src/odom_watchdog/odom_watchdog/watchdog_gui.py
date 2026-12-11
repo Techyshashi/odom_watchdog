@@ -156,12 +156,15 @@ class WatchdogWindow(QMainWindow):
         controls = QHBoxLayout()
         self.watchdog_button = QPushButton("Start Watchdog")
         self.publisher_button = QPushButton("Start Publisher")
+        self.stop_publisher_button = QPushButton("Stop Publisher")
         self.stop_button = QPushButton("Stop All")
         self.watchdog_button.clicked.connect(self.start_watchdog)
         self.publisher_button.clicked.connect(self.start_publisher)
+        self.stop_publisher_button.clicked.connect(self.stop_publisher)
         self.stop_button.clicked.connect(self.stop_all)
         controls.addWidget(self.watchdog_button)
         controls.addWidget(self.publisher_button)
+        controls.addWidget(self.stop_publisher_button)
         controls.addWidget(self.stop_button)
         layout.addLayout(controls)
 
@@ -225,6 +228,11 @@ class WatchdogWindow(QMainWindow):
         self._processes.start_publisher()
         self.publisher_button.setText("Restart Publisher")
         self._append_log("Synthetic odometry publisher started")
+
+    def stop_publisher(self) -> None:
+        self._processes.stop_publisher()
+        self.publisher_button.setText("Start Publisher")
+        self._append_log("Synthetic odometry publisher stopped")
 
     def stop_all(self) -> None:
         self._processes.stop_all()

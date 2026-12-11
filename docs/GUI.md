@@ -29,7 +29,7 @@ sudo apt-get install python3-pyqt5
 4. Confirm the status is `WAITING`.
 5. Click **Start Publisher**.
 6. Confirm the status changes to `OK`.
-7. Click **Restart Publisher** to restart or stop and start it while demonstrating a dropout.
+7. Click **Stop Publisher** to create a dropout.
 8. Wait beyond the timeout to show `STALE`.
-9. Start the publisher again to show recovery to `OK`.
+9. Click **Start Publisher** again to show recovery to `OK`.
 10. Click **Stop All** before closing the GUI.
