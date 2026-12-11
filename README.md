@@ -9,6 +9,8 @@ This project contains a ROS 2 Humble watchdog for `/odom` and a PyQt5 GUI for di
 
 The watchdog publishes `WAITING`, `OK`, or `STALE` every 0.2 seconds on `/odom_health`.
 
+![ROS 2 odometry watchdog architecture and workflow](./techyshashi-odom_watchdog-diagram.png)
+
 ## Prerequisites
 
 * Ubuntu 22.04 or a compatible ROS 2 Humble environment
