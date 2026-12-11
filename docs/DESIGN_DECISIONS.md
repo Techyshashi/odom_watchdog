@@ -16,3 +16,7 @@ description: Architecture and test decisions for the ROS 2 watchdog assignment
 * Tolerances: the health timer is 0.2 seconds. Stale observation is expected from `timeout - 0.05` through `timeout + 0.35` seconds after the last message to allow for the fixed 0.2-second sample and scheduling jitter.
 * Recovery: the first published health sample after resumed odometry must be `OK`, with a 0.35-second observation deadline.
 * Stale receive filtering: integration assertions ignore samples whose callback receive timestamp is before the scenario step began.
+* Container discovery trial: Fast DDS default discovery was tried with `docker run --rm -e ROS_LOCALHOST_ONLY= odom-watchdog-test`; 10 unit tests and 4 integration scenarios passed in 10.14 seconds, exit 0.
+* Container localhost trial: the image defaults to `ROS_LOCALHOST_ONLY=1` and `RMW_IMPLEMENTATION=rmw_fastrtps_cpp`; exact `docker run --rm odom-watchdog-test` runs passed in 10.40 seconds, 10.19 seconds, and 10.30 seconds.
+* Per-scenario domains: integration domain IDs remain in the valid 100–199 range; no Fast DDS profile or `/dev/shm` override was required in the measured container runs.
+* Exit propagation trial: `docker run --rm -e WATCHDOG_TEST_FORCE_FAIL=1 odom-watchdog-test` ran the tests successfully, then the runner returned exit 1, confirming Docker exit propagation without source changes.

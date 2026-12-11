@@ -1,0 +1,36 @@
+date: 2026-12-11T15:52:08Z
+command: docker run --rm odom-watchdog-test
+ROS_DISTRO=humble
+RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /odom_watchdog_ws/src/odom_watchdog
+plugins: launch-testing-1.0.16, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, ament-pep257-0.12.15, ament-lint-0.12.15, ament-copyright-0.12.15, ament-flake8-0.12.15, colcon-core-0.21.3
+collecting ... collected 10 items
+
+src/odom_watchdog/test/test_watchdog_core.py::test_initial_state_is_waiting PASSED [ 10%]
+src/odom_watchdog/test/test_watchdog_core.py::test_message_makes_state_ok_and_expires_at_boundary PASSED [ 20%]
+src/odom_watchdog/test/test_watchdog_core.py::test_recovery_after_resume PASSED [ 30%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[0] PASSED [ 40%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[-1] PASSED [ 50%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[inf] PASSED [ 60%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[-inf] PASSED [ 70%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[nan] PASSED [ 80%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[bad] PASSED [ 90%]
+src/odom_watchdog/test/test_watchdog_core.py::test_invalid_timeout_is_rejected[True] PASSED [100%]
+
+============================== 10 passed in 0.03s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /odom_watchdog_ws/src/odom_watchdog
+plugins: launch-testing-1.0.16, ament-xmllint-0.12.15, launch-testing-ros-0.19.14, ament-pep257-0.12.15, ament-lint-0.12.15, ament-copyright-0.12.15, ament-flake8-0.12.15, colcon-core-0.21.3
+collecting ... collected 4 items
+
+src/odom_watchdog/test/test_integration_scenarios.py::test_delayed_startup PASSED [ 25%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_brief_interruption PASSED [ 50%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_dropout_recovery_repeated PASSED [ 75%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_timeout_configuration PASSED [100%]
+
+============================== 4 passed in 10.14s ==============================

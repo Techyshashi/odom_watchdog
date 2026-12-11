@@ -70,3 +70,14 @@ Phase 0 Docker gate resolved: Docker CLI 29.1.3 and Engine 29.1.3 were verified 
 - [x] Integration suite passed four scenarios in one run.
 - [x] Integration suite passed 5 consecutive runs.
 - [ ] Phase 5 Docker packaging: pending user approval.
+
+## Phase 5 Progress
+
+- [x] Pulled and verified `ros:humble-ros-base`.
+- [x] Added Dockerfile, `.dockerignore`, entrypoint, and test runner.
+- [x] Built `odom-watchdog-test` successfully.
+- [x] Fast DDS default discovery trial passed.
+- [x] Container suite passed three exact localhost runs.
+- [x] Recorded passing output in `evidence/pass_full_run.txt`.
+- [x] Confirmed forced nonzero container exit via runner environment flag.
+- [ ] Phase 6 bug experiment: pending approval.
