@@ -1,0 +1,81 @@
+Date: 2026-12-11
+PWD: /home/techy_shashi/oak_vio
+
+[operating system]
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+kernel: 6.18.58.1-microsoft-standard-WSL2
+arch: x86_64
+logical CPUs: 8
+memory: 7.6 GiB total, 5.8 GiB free, 6.1 GiB available
+disk: 936 GiB available on /
+
+[ROS 2]
+ROS_DISTRO=humble
+ROS package import: rclpy/nav_msgs/std_msgs ok
+installed ROS 2 packages: 397
+RMW_IMPLEMENTATION: not set
+
+[tools]
+Python: Python 3.10.12
+pytest: pytest 6.2.5
+colcon: available
+Git: git version 2.34.1
+Git repository: no .git directory found under /home/techy_shashi/oak_vio
+Docker CLI: docker: command not found
+Docker info: docker: command not found
+Docker Compose: docker: command not found
+
+[assignment inventory]
+assignment/prompt.md
+assignment/Uncharted_AI_ROS2_Intern_Assignment (1).md
+
+[Docker verification 2026-12-11]
+docker --version:
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+
+docker info via docker socket:
+Client:
+ Version:    29.1.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  trust: Manage trust on Docker images (Docker Inc.)
+    Version:  29.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-trust
+
+Server:
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+
+sg docker -c 'docker info':
+Client:
+ Version:    29.1.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  trust: Manage trust on Docker images (Docker Inc.)
+    Version:  29.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-trust
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+  Images: 1
+ Server Version: 29.1.3
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter
+Docker version 29.1.3, build 29.1.3-0ubuntu3~22.04.2
+Client:
+ Version:    29.1.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  trust: Manage trust on Docker images (Docker Inc.)
+    Version:  29.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-trust
+
+Server:
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock

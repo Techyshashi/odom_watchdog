@@ -1,0 +1,15 @@
+date: 2026-12-11T15:44:46.385218+00:00
+WAITING:
+data: WAITING
+---
+OK:
+data: OK
+---
+STALE:
+data: STALE
+---
+RECOVERED OK:
+data: OK
+---
+Post-smoke pgrep result:
+only the pgrep command itself matched; no watchdog process remained
