@@ -21,6 +21,7 @@ setup(
         "console_scripts": [
             "watchdog_node = odom_watchdog.watchdog_node:main",
             "synthetic_odom_publisher = odom_watchdog.synthetic_odom_publisher:main",
+            "watchdog_gui = odom_watchdog.watchdog_gui:main",
         ],
     },
 )

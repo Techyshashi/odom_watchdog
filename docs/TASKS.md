@@ -81,3 +81,12 @@ Phase 0 Docker gate resolved: Docker CLI 29.1.3 and Engine 29.1.3 were verified 
 - [x] Recorded passing output in `evidence/pass_full_run.txt`.
 - [x] Confirmed forced nonzero container exit via runner environment flag.
 - [ ] Phase 6 bug experiment: pending approval.
+
+## GUI Progress
+
+- [x] Added a PyQt5 desktop GUI.
+- [x] Added `watchdog_gui` ROS 2 executable.
+- [x] Added timeout, start, restart, and stop controls.
+- [x] Added live `/odom_health` status and event log.
+- [x] Added GUI launch documentation.
+- [x] Core unit tests remain passing after GUI integration.
