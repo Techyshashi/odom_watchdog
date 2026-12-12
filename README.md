@@ -137,6 +137,20 @@ source install/setup.bash
 python3 -m pytest src/odom_watchdog/test/test_integration_scenarios.py -v --tb=short
 ```
 
+## Bug-Injection Experiment
+
+A controlled bug-injection experiment was run and the original publisher behavior was restored. See [bug_readme.md](bug_readme.md) for the injected bug, time notes, limitations, and captured failing/restored test output.
+
+### Test Design Decision
+
+The integration harness waits for ROS discovery before timing state transitions. This keeps DDS startup latency out of the measured dropout interval, while a bounded 10-second discovery wait prevents a stalled test.
+
+### Limitations and Unfinished Work
+
+* Tests use synthetic odometry and do not validate a physical sensor or production robot.
+* The captured mutation is in the synthetic publisher, not watchdog logic. A watchdog-specific bug experiment and the assignment video capture remain unfinished.
+* Total time spent on the assignment was not recorded.
+
 ## Docker Launch
 
 Build and run the complete suite:
@@ -159,7 +173,11 @@ The Docker container does not enable host networking or privileged mode.
 ## Evidence
 
 * Passing container output: [evidence/pass_full_run.txt](evidence/pass_full_run.txt)
+* Failing synthetic-publisher mutation: [evidence/bug_injection_failing.txt](evidence/bug_injection_failing.txt)
+* Passing output after restoring the publisher: [evidence/bug_injection_restored.txt](evidence/bug_injection_restored.txt)
 * Manual smoke test: [evidence/smoke_test.txt](evidence/smoke_test.txt)
 * Docker and environment evidence: [evidence/environment.txt](evidence/environment.txt)
 * Design decisions: [docs/DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)
+* Assignment readiness review: [docs/ASSIGNMENT_REVIEW.md](docs/ASSIGNMENT_REVIEW.md)
 * GUI instructions: [docs/GUI.md](docs/GUI.md)
+* Interview video script: [docs/INTERVIEW_VIDEO_SCRIPT.md](docs/INTERVIEW_VIDEO_SCRIPT.md)

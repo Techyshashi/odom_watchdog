@@ -1,0 +1,48 @@
+phase: injected-bug integration run
+start_utc: 2026-12-12T05:52:26Z
+command: source /opt/ros/humble/setup.bash && source install/setup.bash && python3 -m pytest src/odom_watchdog/test/test_integration_scenarios.py -v --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/techy_shashi/oak_vio/odom_watchdog_ws/src/odom_watchdog
+plugins: ament-xmllint-0.12.15, launch-testing-ros-0.19.14, launch-testing-1.0.15, ament-pep257-0.12.15, ament-lint-0.12.15, ament-copyright-0.12.15, ament-flake8-0.12.15, colcon-core-0.21.3, cov-3.0.0
+collecting ... collected 4 items
+
+src/odom_watchdog/test/test_integration_scenarios.py::test_delayed_startup FAILED [ 25%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_brief_interruption FAILED [ 50%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_dropout_recovery_repeated FAILED [ 75%]
+src/odom_watchdog/test/test_integration_scenarios.py::test_timeout_configuration FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_delayed_startup _____________________________
+src/odom_watchdog/test/test_integration_scenarios.py:34: in test_delayed_startup
+    ok = wait_for_state(recorder, "OK", start, 3.0)
+src/odom_watchdog/test/conftest.py:114: in wait_for_state
+    raise AssertionError(
+E   AssertionError: EXPECTED: OK OBSERVED: [(407.984499106, 'WAITING'), (408.184360785, 'WAITING'), (408.384254299, 'WAITING'), (408.584607804, 'WAITING'), (408.783908982, 'WAITING'), (408.983983708, 'WAITING'), (409.184264941, 'WAITING'), (409.384097473, 'WAITING'), (409.583996367, 'WAITING'), (409.784185069, 'WAITING'), (409.984000083, 'WAITING'), (410.184085812, 'WAITING'), (410.38467944, 'WAITING'), (410.584250475, 'WAITING'), (410.785008164, 'WAITING'), (410.984672729, 'WAITING')]
+___________________________ test_brief_interruption ____________________________
+src/odom_watchdog/test/test_integration_scenarios.py:45: in test_brief_interruption
+    wait_for_state(recorder, "OK", time.monotonic(), 3.0)
+src/odom_watchdog/test/conftest.py:114: in wait_for_state
+    raise AssertionError(
+E   AssertionError: EXPECTED: OK OBSERVED: [(412.253472805, 'WAITING'), (412.453347701, 'WAITING'), (412.652742677, 'WAITING'), (412.853309028, 'WAITING'), (413.053131282, 'WAITING'), (413.252826287, 'WAITING'), (413.453040013, 'WAITING'), (413.653380285, 'WAITING'), (413.853065987, 'WAITING'), (414.053562431, 'WAITING'), (414.253162002, 'WAITING'), (414.452846569, 'WAITING'), (414.65301404, 'WAITING'), (414.853017179, 'WAITING'), (415.053752269, 'WAITING')]
+________________________ test_dropout_recovery_repeated ________________________
+src/odom_watchdog/test/test_integration_scenarios.py:67: in test_dropout_recovery_repeated
+    wait_for_state(recorder, "OK", time.monotonic(), 3.0)
+src/odom_watchdog/test/conftest.py:114: in wait_for_state
+    raise AssertionError(
+E   AssertionError: EXPECTED: OK OBSERVED: [(415.993006043, 'WAITING'), (416.192681194, 'WAITING'), (416.392375997, 'WAITING'), (416.592141146, 'WAITING'), (416.792281241, 'WAITING'), (416.992689106, 'WAITING'), (417.19265608, 'WAITING'), (417.391931249, 'WAITING'), (417.592296349, 'WAITING'), (417.792638839, 'WAITING'), (417.992919385, 'WAITING'), (418.192273938, 'WAITING'), (418.392103497, 'WAITING'), (418.592170905, 'WAITING'), (418.791857157, 'WAITING')]
+__________________________ test_timeout_configuration __________________________
+src/odom_watchdog/test/test_integration_scenarios.py:101: in test_timeout_configuration
+    wait_for_state(recorder, "OK", time.monotonic(), 3.0)
+src/odom_watchdog/test/conftest.py:114: in wait_for_state
+    raise AssertionError(
+E   AssertionError: EXPECTED: OK OBSERVED: [(419.767821516, 'WAITING'), (419.967003045, 'WAITING'), (420.167755903, 'WAITING'), (420.368031071, 'WAITING'), (420.567733683, 'WAITING'), (420.767106547, 'WAITING'), (420.967510766, 'WAITING'), (421.167045963, 'WAITING'), (421.367059463, 'WAITING'), (421.567074527, 'WAITING'), (421.767446953, 'WAITING'), (421.967244939, 'WAITING'), (422.167399247, 'WAITING'), (422.36749368, 'WAITING'), (422.567678112, 'WAITING')]
+=========================== short test summary info ============================
+FAILED src/odom_watchdog/test/test_integration_scenarios.py::test_delayed_startup
+FAILED src/odom_watchdog/test/test_integration_scenarios.py::test_brief_interruption
+FAILED src/odom_watchdog/test/test_integration_scenarios.py::test_dropout_recovery_repeated
+FAILED src/odom_watchdog/test/test_integration_scenarios.py::test_timeout_configuration
+============================== 4 failed in 17.08s ==============================
+exit_code: 1
+end_utc: 2026-12-12T05:52:46Z

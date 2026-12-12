@@ -69,7 +69,7 @@ Phase 0 Docker gate resolved: Docker CLI 29.1.3 and Engine 29.1.3 were verified 
 - [x] Manual smoke test showed `WAITING -> OK -> STALE -> OK`.
 - [x] Integration suite passed four scenarios in one run.
 - [x] Integration suite passed 5 consecutive runs.
-- [ ] Phase 5 Docker packaging: pending user approval.
+- [x] Phase 5 Docker packaging: image built and full suite passed in recorded container runs.
 
 ## Phase 5 Progress
 
@@ -80,7 +80,9 @@ Phase 0 Docker gate resolved: Docker CLI 29.1.3 and Engine 29.1.3 were verified 
 - [x] Container suite passed three exact localhost runs.
 - [x] Recorded passing output in `evidence/pass_full_run.txt`.
 - [x] Confirmed forced nonzero container exit via runner environment flag.
-- [ ] Phase 6 bug experiment: pending approval.
+- [x] Ran a temporary synthetic-publisher guard mutation; all four integration tests failed, then passed after restoration.
+- [ ] Run a watchdog-logic mutation as specifically required by the assignment.
+- [ ] Record and save the working-system and test-case screen capture using `docs/INTERVIEW_VIDEO_SCRIPT.md`.
 
 ## GUI Progress
 

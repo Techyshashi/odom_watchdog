@@ -31,10 +31,10 @@ description: Traces the ROS 2 watchdog assignment requirements to implementation
 | Package for ROS 2 Humble | `package.xml`, `setup.py`, `setup.cfg`, `resource/odom_watchdog` | Colcon build and executable list |
 | Include Dockerfile and one Docker run command | `Dockerfile`, `docker/entrypoint.sh`, `scripts/run_tests.sh` | Docker build/run evidence after Docker is available |
 | Run the full suite without manual setup | Docker entrypoint and test runner | Single `docker run` command in README |
-| Introduce and restore a deliberate watchdog bug | `bugs/stale_latch.patch`, `scripts/run_bug_experiment.sh` | `evidence/fail_injected_bug.txt`, `pass_after_restore.txt` |
-| Capture a working system and test-case video | `demo/` | To be recorded by the human; no artifact exists in confirmed evidence |
-| Provide README build/test commands and limitations | `README.md` | README source review |
-| Record passing and deliberately failing output | `evidence/pass_full_run.txt`, `evidence/fail_injected_bug.txt`, `evidence/pass_after_restore.txt` | Real captured command output |
-| Record one test design decision and justification | `docs/DESIGN_DECISIONS.md`, `README.md` | Document review |
-| Spend up to five hours and disclose unfinished work | `README.md`, `docs/TASKS.md` | Time notes and limitations |
-| Share a Git repository link or ZIP | Submission artifact outside source | Not possible until Git repository/remote is available |
+| Introduce and restore a deliberate watchdog bug | A temporary inverted guard in `synthetic_odom_publisher.py` was restored; this is a publisher mutation, not a watchdog-logic bug | `bug_readme.md`, `evidence/bug_injection_failing.txt`, and `evidence/bug_injection_restored.txt`; watchdog-specific mutation remains incomplete |
+| Capture a working system and test-case video | `docs/INTERVIEW_VIDEO_SCRIPT.md` | Script prepared; screen capture still needs to be recorded |
+| Provide README build/test commands and limitations | `README.md` | README contains build/test commands, test design decision, evidence links, limitations, and unfinished work |
+| Record passing and deliberately failing output | `evidence/pass_full_run.txt`, `evidence/bug_injection_failing.txt`, `evidence/bug_injection_restored.txt` | Captured output; deliberate failure is from a synthetic-publisher mutation, not a watchdog-logic defect |
+| Record one test design decision and justification | `docs/DESIGN_DECISIONS.md`, `README.md` | Discovery is awaited before measuring transitions to avoid including DDS startup latency |
+| Spend up to five hours and disclose unfinished work | `README.md`, `docs/ASSIGNMENT_REVIEW.md` | Open work is documented; total assignment time was not recorded |
+| Share a Git repository link or ZIP | Configured remote: <https://github.com/Techyshashi/odom_watchdog> | Remote exists, but latest local documentation and experiment outputs are uncommitted and not shared |
